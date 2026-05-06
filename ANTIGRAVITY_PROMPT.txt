@@ -1,0 +1,34 @@
+This folder contains everything needed to build the chatbot:
+- prd.md (product requirements)
+- plan.md (implementation plan)
+- tasks.md (build steps)
+- code.html (UI exported from Google Stitch)
+
+Read all 3 markdown files carefully and analyze code.html. Then:
+
+1. Build a FastAPI backend that connects to gemini-2.5-flash-lite via the google-generativeai Python SDK. Use GEMINI_API_KEY from a .env file.
+
+2. Integrate the backend with code.html — wire up the chat input to a /chat POST endpoint and the image upload (add_circle icon) to a /vision POST endpoint.
+
+3. REMOVE any demo data, placeholder messages, hardcoded sample replies, or fake conversation history present in code.html. The chat must show only real responses from Gemini.
+
+4. Block empty message sends in the frontend (disable the Send button when input is empty or whitespace-only).
+
+5. Integrate marked.js via CDN to render Gemini's Markdown output as proper HTML (bold, italics, lists). DO NOT skip this — Gemini will return text with ** and * symbols and they must render as formatted text, not raw symbols.
+
+6. Error handling — handle these distinctly:
+   - HTTP 429 (rate limit): retry once after a 2-second wait. If still failing, return a friendly 'busy, try again in a moment' message.
+   - HTTP 403 / PermissionDenied / GoogleAPIError: show the actual error in the chat (e.g. 'API key invalid or has no permissions for this project'). Do NOT swallow this as a generic 'busy' message — it makes debugging impossible.
+   - Other exceptions: log them and show 'something went wrong, please retry'.
+
+7. The system instruction must let the bot be HELPFUL, not paranoid. General travel domain questions should get confident answers with brief disclaimers only when genuinely relevant. Refuse only harmful requests (smuggling, evading border control), clearly off-topic asks (medical diagnosis, coding help), or transaction requests. Do NOT refuse routine travel information questions.
+
+8. Wire the three suggestion chips (Alpine Retreats, Hidden Beaches, Culinary Tours) and the three Trending Experience cards (Kyoto/Matcha, Medina Nights, Island Serenity) to pre-fill and auto-send relevant travel queries when tapped. After the first message is sent, hide the hero section, chips section, and Trending Experiences section — let the live chat message list take over the main canvas.
+
+9. Run on port 8000 and serve code.html at /.
+
+10. Reference Gemini docs at ai.google.dev for SDK syntax.
+
+Build the complete working app — do not stop after just the backend.
+
+Note: gemini-2.5-flash-lite free tier limits are 15 RPM, 1000 RPD, 1M context window, multimodal supported.

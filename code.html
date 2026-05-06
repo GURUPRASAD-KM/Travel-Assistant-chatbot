@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Travel Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#9feffe",
+                      "secondary-fixed-dim": "#4cd6fb",
+                      "surface-tint": "#006399",
+                      "on-secondary-fixed-variant": "#004e5f",
+                      "background": "#f8f9fa",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#50d9fe",
+                      "surface": "#f8f9fa",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#cde5ff",
+                      "on-primary-container": "#f3f7ff",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#404850",
+                      "on-secondary-fixed": "#001f27",
+                      "secondary-fixed": "#b3ebff",
+                      "surface-dim": "#d9dadb",
+                      "on-tertiary-container": "#e7fbff",
+                      "on-surface": "#191c1d",
+                      "tertiary": "#00626f",
+                      "surface-bright": "#f8f9fa",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-container-highest": "#e1e3e4",
+                      "tertiary-container": "#227c8a",
+                      "tertiary-fixed-dim": "#83d3e1",
+                      "primary-fixed-dim": "#94ccff",
+                      "surface-container": "#edeeef",
+                      "outline-variant": "#bfc7d1",
+                      "on-secondary-container": "#005c70",
+                      "surface-container-high": "#e7e8e9",
+                      "on-secondary": "#ffffff",
+                      "primary": "#005d90",
+                      "error": "#ba1a1a",
+                      "outline": "#707881",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2e3132",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#e1e3e4",
+                      "secondary": "#00677d",
+                      "inverse-primary": "#94ccff",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-primary-fixed": "#001d32",
+                      "on-tertiary-fixed": "#001f24",
+                      "on-background": "#191c1d",
+                      "on-tertiary-fixed-variant": "#004f59",
+                      "on-primary-fixed-variant": "#004b74",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#0077b6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "internal_padding": "12px",
+                      "chip_gap": "8px",
+                      "turn_gap": "16px",
+                      "container_margin": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.1px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.5px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container_margin h-16 max-w-[720px] mx-auto bg-surface shadow-md elevation-2 docked full-width top-0">
+<button class="material-symbols-outlined text-primary font-headline-md hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 transition-transform p-2 rounded-full flex items-center justify-center">public</button>
+<h1 class="font-headline-md text-headline-md text-on-surface">Travel Assistant</h1>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 transition-transform p-2 rounded-full flex items-center justify-center">more_vert</button>
+</header>
+<!-- Main Content Canvas -->
+<main id="main-canvas" class="max-w-[720px] mx-auto pt-16 pb-32 min-h-screen flex flex-col relative">
+<div id="chat-list" class="hidden flex-col gap-turn_gap px-container_margin pt-4"></div>
+<!-- Immersive Hero Section -->
+<section id="hero-section" class="relative h-[574px] w-full shrink-0 overflow-hidden" data-alt="A sweeping, cinematic landscape view of the Amalfi Coast in Italy during golden hour. The rugged cliffs drop dramatically into the deep azure Mediterranean sea. Colorful, stacked houses cling to the hillside, bathed in warm, soft sunlight that creates long dramatic shadows. A lone luxury yacht leaves a gentle wake in the distance. The overall aesthetic is romantic, premium, and highly aspirational, typical of high-end travel magazine editorial photography.">
+<!-- Background Image using inline style to simulate the requested visual while adhering to constraints -->
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxCOQcu3eQLB-J4uBz-foSRhsuZoWmO9gbLDOjCyL4XM2gJrL6d62Z45gYcpTUnJir0Gcz874nkMlVEQS4zMcWG_x9vFZJooQ6Bg7x6g9LlBR4ikexPb4EV9XQewIusAxLql3sWl751YX0iFJKcjSuLPEfF5ofN5i5VU5cA6qshFJ1RYcAE-pkXvz4AaADmgLfI0rfzUwyNtkZ0ZEjBMYVggAUzdiVZaDqCQc3Ulp_kK42Z3jxpbEzMH6tHgG-DdIkDkOqzMvRJ2g');"></div>
+<!-- Gradient Overlay for Readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent"></div>
+<!-- Hero Content -->
+<div class="absolute bottom-0 left-0 w-full p-container_margin flex flex-col gap-base pb-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface max-w-[80%] leading-tight">Where will your curiosity take you?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[90%]">Explore breathtaking destinations curated just for you.</p>
+</div>
+</section>
+<!-- Floating Suggestion Chips (Glassmorphic-inspired layering) -->
+<section id="chips-section" class="px-container_margin -mt-6 relative z-10 flex gap-chip_gap overflow-x-auto pb-4 snap-x">
+<button class="shrink-0 bg-surface-container-lowest shadow-sm elevation-1 rounded-full px-4 py-2 flex items-center gap-2 border border-outline-variant hover:bg-surface-container-high transition-colors snap-start">
+<span class="material-symbols-outlined text-[18px] text-tertiary">landscape</span>
+<span class="font-label-lg text-label-lg text-on-surface">Alpine Retreats</span>
+</button>
+<button class="shrink-0 bg-surface-container-lowest shadow-sm elevation-1 rounded-full px-4 py-2 flex items-center gap-2 border border-outline-variant hover:bg-surface-container-high transition-colors snap-start">
+<span class="material-symbols-outlined text-[18px] text-tertiary">beach_access</span>
+<span class="font-label-lg text-label-lg text-on-surface">Hidden Beaches</span>
+</button>
+<button class="shrink-0 bg-surface-container-lowest shadow-sm elevation-1 rounded-full px-4 py-2 flex items-center gap-2 border border-outline-variant hover:bg-surface-container-high transition-colors snap-start">
+<span class="material-symbols-outlined text-[18px] text-tertiary">restaurant</span>
+<span class="font-label-lg text-label-lg text-on-surface">Culinary Tours</span>
+</button>
+</section>
+<!-- Asymmetric Bento Grid Highlights -->
+<section id="trending-section" class="px-container_margin mt-6 flex flex-col gap-turn_gap">
+<h3 class="font-title-md text-title-md text-on-surface">Trending Experiences</h3>
+<div class="grid grid-cols-2 gap-base auto-rows-[160px]">
+<!-- Large Feature Card -->
+<article class="col-span-2 row-span-1 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm elevation-1 relative group cursor-pointer">
+<img alt="Detail shot of a traditional Japanese tea ceremony in Kyoto. A weathered, textured ceramic matcha bowl sits on a finely woven tatami mat. A bamboo whisk rests gently beside it. Soft, natural light streams through a shoji screen, highlighting the vivid green of the matcha foam and creating a serene, meditative mood. Clean, minimalist composition emphasizing wabi-sabi aesthetics." class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Detail shot of a traditional Japanese tea ceremony in Kyoto. A weathered, textured ceramic matcha bowl sits on a finely woven tatami mat. A bamboo whisk rests gently beside it. Soft, natural light streams through a shoji screen, highlighting the vivid green of the matcha foam and creating a serene, meditative mood. Clean, minimalist composition emphasizing wabi-sabi aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnCdswK8q6pI1fakUhHMshOl_14M0u3XaBJvmbEAQ5j0MllyVo107ik3pGGuTyH1fz74TTV0apS_LSMCgc-oMUdN4zSccKmPJgD5n2a4L5zRvVf39QQVpSRpDCzxGngDGfq4svg2P3qXbOhI-ku8ciEOT23UioS_8VFaZ5h9O946ibTMWT7PbhbelQF9nClB1tmO2KaogPmcklhXiJPKNe424jaQ5B_wByNCEgflLOyqnKJfIIysnZzrPJNcxG13qj66c5de5F6Gc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-internal_padding">
+<span class="font-label-sm text-label-sm text-primary-fixed bg-on-surface/50 backdrop-blur-sm px-2 py-0.5 rounded-full mb-1 inline-block">Kyoto, Japan</span>
+<h4 class="font-title-md text-title-md text-on-primary">The Art of Matcha</h4>
+</div>
+</article>
+<!-- Small Card 1 -->
+<article class="col-span-1 row-span-1 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm elevation-1 flex flex-col relative group cursor-pointer">
+<img alt="A bustling, vibrant night market scene in Marrakech, Morocco. Intricately patterned, glowing glass lanterns hang from the ceiling in a tight cluster, casting colorful, warm light across the frame. The background is slightly blurred, hinting at moving crowds and rich tapestries. The atmosphere is energetic, exotic, and culturally immersive, utilizing deep warm tones of amber, red, and gold." class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A bustling, vibrant night market scene in Marrakech, Morocco. Intricately patterned, glowing glass lanterns hang from the ceiling in a tight cluster, casting colorful, warm light across the frame. The background is slightly blurred, hinting at moving crowds and rich tapestries. The atmosphere is energetic, exotic, and culturally immersive, utilizing deep warm tones of amber, red, and gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYc_7tnerKFtnOX230L4EGvLd0R_-t7-0nSzZ2V1L5wu5kOKl7yD3FSKywDYF6Pvc1PzHjwsPk7YFiRQ1LeSg9yU6pS-mLnE-0dagdEWOIqPJyS5V7apw-Sh60Abwr8yiMuWTq-csCJwedH7EJ-Xu9cCg_hKo1ERfot1qWy744Jpa8zgYYOPAJoVApauC1WCmxVOV_0XutlDKvXGo-5ZpUoS8odCZVMfNkAOyErpZDr7uzr3bG_xAsOxrkgu6msg4A-c42sX8euYA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-internal_padding">
+<h4 class="font-title-md text-title-md text-on-primary leading-tight">Medina Nights</h4>
+</div>
+</article>
+<!-- Small Card 2 -->
+<article class="col-span-1 row-span-1 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm elevation-1 flex flex-col relative group cursor-pointer">
+<img alt="A minimalist, top-down aerial view of a pristine white sand beach meeting crystal clear turquoise water in the Maldives. A single, small wooden rowboat floats near the shoreline, casting a sharp shadow on the sandy bottom. The composition is highly geometric and abstract, relying on the stark contrast between the vibrant blue water and the bright white sand. The mood is pristine, isolated, and luxurious." class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist, top-down aerial view of a pristine white sand beach meeting crystal clear turquoise water in the Maldives. A single, small wooden rowboat floats near the shoreline, casting a sharp shadow on the sandy bottom. The composition is highly geometric and abstract, relying on the stark contrast between the vibrant blue water and the bright white sand. The mood is pristine, isolated, and luxurious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbpk8IaePqIlyiKWKUrw3mpg70RsdEKSoPYJjpa0fIlWAmbttTwQKSyMj4YcLhNXuiNJTBvKxQqYwlsCVTAjW2ebTVYI7cMU9QcJbRzu8yX97XlOpDAAYqZutjFI7YZ9fwSVytWviVmGsqod-Ldr_pHxWhQKLxpOGrQDdk3mK5wa-TrjbpffNJOSD5H-h0ZMXGxgHG5JmWYsUSx9AQUHqXc0panZfQiQSuGO5pEW9bTp4TUzprSyJ5hvbgkZ-Krz--H8A91__zxzc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-internal_padding">
+<h4 class="font-title-md text-title-md text-on-primary leading-tight">Island Serenity</h4>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Input Area) -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[720px] z-50 px-container_margin pb-4 pt-2 flex items-center gap-turn_gap docked full-width bottom-0 rounded-t-xl bg-surface-container-lowest shadow-lg elevation-3">
+<div class="w-full flex items-center gap-2 bg-surface-container-low rounded-full pl-4 pr-1 py-1 border border-outline-variant focus-within:border-primary transition-colors">
+<input type="file" id="image-upload" class="hidden" accept="image/*">
+<span id="add-image-btn" class="material-symbols-outlined text-outline hover:text-on-surface cursor-pointer transition-colors">add_circle</span>
+<div id="image-preview" class="hidden relative h-10 w-10 shrink-0">
+  <img id="preview-img" class="h-full w-full object-cover rounded-lg border border-outline-variant">
+  <button id="remove-image" class="absolute -top-2 -right-2 bg-error text-on-error rounded-full p-0.5 text-[12px] material-symbols-outlined">close</button>
+</div>
+<input id="chat-input" class="flex-1 bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface placeholder-outline-variant py-2" placeholder="Design your perfect itinerary..." type="text"/>
+<!-- Active State Navigation Send Button from JSON -->
+<button id="send-btn" class="bg-tertiary-container text-on-tertiary-container rounded-full p-3 flex items-center justify-center hover:bg-surface-container-highest transition-all active:scale-90 duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</nav>
+<script>
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+    const chatList = document.getElementById('chat-list');
+    const heroSection = document.getElementById('hero-section');
+    const chipsSection = document.getElementById('chips-section');
+    const trendingSection = document.getElementById('trending-section');
+    const imageUpload = document.getElementById('image-upload');
+    const addImageBtn = document.getElementById('add-image-btn');
+    const imagePreview = document.getElementById('image-preview');
+    const previewImg = document.getElementById('preview-img');
+    const removeImage = document.getElementById('remove-image');
+
+    let conversationHistory = [];
+    let attachedImage = null;
+
+    // Task 9: Empty-send guard
+    sendBtn.disabled = true;
+    chatInput.addEventListener('input', () => {
+      sendBtn.disabled = chatInput.value.trim() === '' && !attachedImage;
+    });
+
+    // Task 11: Image upload
+    addImageBtn.addEventListener('click', () => imageUpload.click());
+    imageUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (re) => {
+          attachedImage = {
+            base64: re.target.result.split(',')[1],
+            mimeType: file.type
+          };
+          previewImg.src = re.target.result;
+          imagePreview.classList.remove('hidden');
+          sendBtn.disabled = false;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    removeImage.addEventListener('click', () => {
+      attachedImage = null;
+      imagePreview.classList.add('hidden');
+      imageUpload.value = '';
+      sendBtn.disabled = chatInput.value.trim() === '';
+    });
+
+    // Task 12: Suggestion chips and cards
+    const chips = chipsSection.querySelectorAll('button');
+    const chipQueries = [
+      "Tell me about alpine retreat destinations in Europe",
+      "What are some hidden, off-the-beaten-path beaches worth visiting?",
+      "Recommend destinations famous for their food and culinary tours"
+    ];
+    chips.forEach((chip, i) => {
+      chip.addEventListener('click', () => {
+        chatInput.value = chipQueries[i];
+        sendBtn.disabled = false;
+        handleSend();
+      });
+    });
+
+    const trendingCards = trendingSection.querySelectorAll('article');
+    const cardQueries = [
+      "I want to experience a traditional Japanese tea ceremony in Kyoto — how do I plan this trip?",
+      "Plan a cultural trip to Marrakech, Morocco for me",
+      "What are the best Maldives islands for a luxury escape?"
+    ];
+    trendingCards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        chatInput.value = cardQueries[i];
+        sendBtn.disabled = false;
+        handleSend();
+      });
+    });
+
+    async function handleSend() {
+      const message = chatInput.value.trim();
+      if (!message && !attachedImage) return;
+
+      const currentImage = attachedImage;
+      const currentMessage = message;
+
+      // Reset UI
+      chatInput.value = '';
+      sendBtn.disabled = true;
+      attachedImage = null;
+      imagePreview.classList.add('hidden');
+      imageUpload.value = '';
+
+      // Task 13: Hide hero content
+      heroSection.classList.add('hidden');
+      chipsSection.classList.add('hidden');
+      trendingSection.classList.add('hidden');
+      chatList.classList.remove('hidden');
+
+      // Append User Bubble
+      appendBubble('user', currentMessage, currentImage);
+
+      // Append Typing Indicator
+      const typingId = appendTypingIndicator();
+
+      try {
+        let endpoint = '/chat';
+        let body = { message: currentMessage, history: conversationHistory };
+
+        if (currentImage) {
+          endpoint = '/vision';
+          body = { 
+            message: currentMessage || "Analyze this image", 
+            image_base64: currentImage.base64, 
+            mime_type: currentImage.mimeType 
+          };
+        }
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        const data = await response.json();
+        removeTypingIndicator(typingId);
+
+        // Task 8: Markdown rendering
+        appendBubble('bot', data.reply);
+
+        // Update history (cap at 20 turns)
+        conversationHistory.push({ role: 'user', content: currentMessage });
+        conversationHistory.push({ role: 'bot', content: data.reply });
+        if (conversationHistory.length > 40) {
+          conversationHistory = conversationHistory.slice(-40);
+        }
+
+      } catch (error) {
+        removeTypingIndicator(typingId);
+        appendBubble('bot', "Something went wrong on my end — please retry.");
+      }
+    }
+
+    sendBtn.addEventListener('click', handleSend);
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && !sendBtn.disabled) {
+        handleSend();
+      }
+    });
+
+    function appendBubble(role, content, image = null) {
+      const wrapper = document.createElement('div');
+      wrapper.className = `flex flex-col gap-1 ${role === 'user' ? 'items-end' : 'items-start'}`;
+      
+      const bubble = document.createElement('div');
+      bubble.className = `max-w-[85%] p-3 rounded-2xl ${
+        role === 'user' 
+          ? 'bg-primary text-on-primary rounded-tr-none' 
+          : 'bg-surface-container-high text-on-surface rounded-tl-none'
+      }`;
+
+      if (image) {
+        const img = document.createElement('img');
+        img.src = `data:${image.mimeType};base64,${image.base64}`;
+        img.className = "w-full rounded-lg mb-2 max-h-60 object-cover";
+        bubble.appendChild(img);
+      }
+
+      const textDiv = document.createElement('div');
+      textDiv.className = "prose prose-sm max-w-none";
+      if (role === 'bot') {
+        textDiv.innerHTML = marked.parse(content);
+      } else {
+        textDiv.textContent = content;
+      }
+      bubble.appendChild(textDiv);
+      wrapper.appendChild(bubble);
+      chatList.appendChild(wrapper);
+      
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function appendTypingIndicator() {
+      const id = 'typing-' + Date.now();
+      const wrapper = document.createElement('div');
+      wrapper.id = id;
+      wrapper.className = "flex items-start";
+      wrapper.innerHTML = `
+        <div class="bg-surface-container-high text-on-surface p-3 rounded-2xl rounded-tl-none flex gap-1">
+          <span class="w-1.5 h-1.5 bg-on-surface-variant rounded-full animate-bounce"></span>
+          <span class="w-1.5 h-1.5 bg-on-surface-variant rounded-full animate-bounce [animation-delay:0.2s]"></span>
+          <span class="w-1.5 h-1.5 bg-on-surface-variant rounded-full animate-bounce [animation-delay:0.4s]"></span>
+        </div>
+      `;
+      chatList.appendChild(wrapper);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      return id;
+    }
+
+    function removeTypingIndicator(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+  </script>
+</body></html>
